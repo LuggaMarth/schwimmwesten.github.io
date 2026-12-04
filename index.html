@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warum gibt's im Flugzeug Schwimmwesten statt Fallschirmen?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#090A0F',
+                        charcoal: '#12141D',
+                        slatepanel: '#1A1D29',
+                        safety: '#FFB800',
+                        vestorange: '#FF5E1A',
+                        iceblue: '#38BDF8',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'dash': 'dash 20s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        dash: {
+                            to: { strokeDashoffset: '-1000' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #090A0F;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+
+        /* Editorial Grid Background */
+        .bg-editorial-grid {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #272B3B;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: #FFB800;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            border: 3px solid #090A0F;
+            box-shadow: 0 0 15px rgba(255, 184, 0, 0.6);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gradient Text */
+        .text-gradient-safety {
+            background: linear-gradient(135deg, #FFB800 0%, #FF5E1A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-obsidian bg-editorial-grid antialiased selection:bg-safety selection:text-obsidian">
+
+    <!-- Top Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1 z-50 bg-charcoal">
+        <div id="scroll-progress" class="h-full bg-gradient-to-r from-safety to-vestorange w-0 transition-all duration-100"></div>
+    </div>
+
+    <!-- Minimalist Floating Nav -->
+    <nav class="fixed top-4 inset-x-0 z-40 max-w-5xl mx-auto px-4">
+        <div class="bg-charcoal/80 backdrop-blur-md border border-white/10 rounded-full px-5 py-2.5 flex items-center justify-between shadow-2xl">
+            <a href="#" class="flex items-center gap-2.5 font-mono text-xs sm:text-sm font-bold tracking-wider uppercase text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-safety animate-pulse"></span>
+                FLIGHT<span class="text-safety">FACTS</span>
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-xs font-medium text-gray-400">
+                <a href="#physik" class="hover:text-white transition">01 Physik</a>
+                <a href="#faktor-mensch" class="hover:text-white transition">02 Panik</a>
+                <a href="#gewicht" class="hover:text-white transition">03 Gewicht</a>
+                <a href="#statistik" class="hover:text-white transition">04 Statistik</a>
+                <a href="#quiz" class="hover:text-safety transition text-safety">Selbsttest</a>
+            </div>
+            <a href="#quiz" class="text-xs font-semibold bg-white/10 hover:bg-safety hover:text-obsidian text-white px-3.5 py-1.5 rounded-full transition">
+                Überlebens-Check
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative min-h-screen flex flex-col justify-center items-center px-6 pt-24 pb-16 overflow-hidden">
+        <!-- Ambient Glow -->
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-safety/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto text-center z-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono uppercase tracking-widest text-safety mb-8">
+                <span>Sicherheits-Briefing // Reihe 14A</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[1.06] mb-6">
+                Warum gibt's im Flugzeug <span class="text-gradient-safety">Schwimmwesten</span> statt Fallschirmen?
+            </h1>
+
+            <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed font-normal mb-12">
+                Jeder hat sich diese Frage schon einmal bei 11.000 Metern Flughöhe gestellt. Klingt logisch: Wenn etwas schiefgeht, springen wir einfach ab. Warum das in der Realität einer Katastrophe gleichkäme.
+            </p>
+
+            <!-- Hero Interactive Visual Hook: Parachute vs Life Vest SVG -->
+            <div class="relative max-w-xl mx-auto bg-charcoal/90 border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl mb-12">
+                <div class="grid grid-cols-2 gap-4 items-center">
+                    <!-- Parachute Side (Crossed Out) -->
+                    <div class="relative p-4 rounded-2xl bg-obsidian/70 border border-red-500/20 flex flex-col items-center group">
+                        <span class="absolute top-3 right-3 text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-red-500/20 text-red-400">Unmöglich</span>
+                        <svg class="w-24 h-24 text-gray-500 my-2 transition-transform group-hover:scale-95" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <!-- Canopy -->
+                            <path d="M15 45 C15 20, 85 20, 85 45 Z" fill="rgba(239,68,68,0.08)" stroke="#6B7280"/>
+                            <path d="M32 45 C32 25, 68 25, 68 45" stroke="#6B7280"/>
+                            <!-- Lines -->
+                            <line x1="15" y1="45" x2="50" y2="80" stroke="#4B5563" stroke-width="1.5"/>
+                            <line x1="35" y1="45" x2="50" y2="80" stroke="#4B5563" stroke-width="1.5"/>
+                            <line x1="65" y1="45" x2="50" y2="80" stroke="#4B5563" stroke-width="1.5"/>
+                            <line x1="85" y1="45" x2="50" y2="80" stroke="#4B5563" stroke-width="1.5"/>
+                            <!-- Person -->
+                            <circle cx="50" cy="84" r="4" fill="#6B7280"/>
+                            <!-- Red X -->
+                            <line x1="20" y1="20" x2="80" y2="80" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="80" y1="20" x2="20" y2="80" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                        <span class="font-bold text-sm text-gray-300">Fallschirm</span>
+                        <span class="text-xs text-gray-500 font-mono mt-0.5">~14 kg • Komplex</span>
+                    </div>
+
+                    <!-- Life Vest Side (Active) -->
+                    <div class="relative p-4 rounded-2xl bg-obsidian/70 border border-safety/40 flex flex-col items-center shadow-[0_0_30px_rgba(255,184,0,0.08)] group">
+                        <span class="absolute top-3 right-3 text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-safety/20 text-safety">Standard</span>
+                        <svg class="w-24 h-24 my-2 animate-float" viewBox="0 0 100 100" fill="none">
+                            <!-- Vest Body -->
+                            <path d="M30 22 L42 22 L45 36 L55 36 L58 22 L70 22 L76 48 L70 76 L54 76 L54 54 L46 54 L46 76 L30 76 L24 48 Z" fill="#FFB800" stroke="#FF5E1A" stroke-width="2.5" stroke-linejoin="round"/>
+                            <!-- Straps -->
+                            <rect x="27" y="56" width="46" height="5" rx="2" fill="#12141D"/>
+                            <rect x="47" y="54" width="6" height="9" rx="1" fill="#F3F4F6"/>
+                            <!-- Inflation Tubes -->
+                            <line x1="36" y1="42" x2="36" y2="50" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="64" y1="42" x2="64" y2="50" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Whistle / Light -->
+                            <circle cx="62" cy="30" r="3" fill="#FFFFFF"/>
+                        </svg>
+                        <span class="font-bold text-sm text-white">Schwimmweste</span>
+                        <span class="text-xs text-safety font-mono mt-0.5">~0,5 kg • Unter dem Sitz</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Cue -->
+            <a href="#physik" class="inline-flex flex-col items-center gap-2 text-xs font-mono uppercase tracking-widest text-gray-400 hover:text-safety transition">
+                <span>Scrolle für die Fakten</span>
+                <div class="w-6 h-10 rounded-full border-2 border-white/20 flex justify-center p-1.5">
+                    <div class="w-1.5 h-2.5 bg-safety rounded-full animate-bounce"></div>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-5xl mx-auto px-6 space-y-32 pb-32">
+
+        <!-- SECTION 1: TEMPO & HÖHE (PHYSIK) -->
+        <section id="physik" class="reveal scroll-mt-28">
+            <div class="flex items-center gap-3 font-mono text-safety text-sm font-bold uppercase tracking-widest mb-3">
+                <span>01 // Physik & Atmosphäre</span>
+                <div class="h-px bg-safety/30 flex-1"></div>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-6">
+                900 km/h und minus 50 Grad.
+            </h2>
+            <p class="text-gray-400 text-lg leading-relaxed max-w-3xl mb-10">
+                Ein Linienflugzeug ist kein Sportflugzeug. Auf Reiseflughöhe herrschen draußen Bedingungen wie auf dem Gipfel des Mount Everest – nur mit einem Orkan, der dir beim Öffnen der Tür sofort das Bewusstsein raubt. Zudem lassen sich Flugzeugtüren wegen des Kabineninnendrucks im Flug physisch gar nicht öffnen.
+            </p>
+
+            <!-- Interactive Altitude & Speed Explorer -->
+            <div class="bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-gray-400">Interaktiver Simulator</span>
+                        <h3 class="text-xl font-bold text-white">Teste einen Absprung nach Flughöhe</h3>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="setAltitudePreset(4000)" class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-mono text-iceblue transition">
+                            Sport-Skydiving (4.000 m)
+                        </button>
+                        <button onclick="setAltitudePreset(11000)" class="px-3.5 py-1.5 rounded-xl bg-safety/15 hover:bg-safety/25 border border-safety/40 text-xs font-mono text-safety transition">
+                            Reiseflughöhe (11.000 m)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slider Control -->
+                <div class="my-8">
+                    <div class="flex justify-between text-xs font-mono text-gray-400 mb-3">
+                        <span>1.000 m (Landanflug)</span>
+                        <span id="alt-readout" class="text-base font-bold text-safety">11.000 m</span>
+                        <span>12.000 m (Stratosphäre)</span>
+                    </div>
+                    <input id="altitude-slider" type="range" min="1000" max="12000" step="500" value="11000" class="w-full">
+                </div>
+
+                <!-- Dynamic Telemetry Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-obsidian p-5 rounded-2xl border border-white/5">
+                        <div class="text-xs font-mono text-gray-400 uppercase mb-1">Fluggeschwindigkeit</div>
+                        <div id="speed-val" class="text-2xl sm:text-3xl font-black text-white font-mono">890 km/h</div>
+                        <div id="speed-desc" class="text-xs text-red-400 mt-1">Kollision mit Leitwerk/Triebwerk</div>
+                    </div>
+                    <div class="bg-obsidian p-5 rounded-2xl border border-white/5">
+                        <div class="text-xs font-mono text-gray-400 uppercase mb-1">Außentemperatur</div>
+                        <div id="temp-val" class="text-2xl sm:text-3xl font-black text-iceblue font-mono">-54 °C</div>
+                        <div id="temp-desc" class="text-xs text-iceblue mt-1">Sofortige Erfrierungen</div>
+                    </div>
+                    <div class="bg-obsidian p-5 rounded-2xl border border-white/5">
+                        <div class="text-xs font-mono text-gray-400 uppercase mb-1">Sauerstoff / Zeit bei Bewusstsein</div>
+                        <div id="o2-val" class="text-2xl sm:text-3xl font-black text-vestorange font-mono">~15 Sek.</div>
+                        <div id="o2-desc" class="text-xs text-gray-400 mt-1">Hypoxie ohne Sauerstoffmaske</div>
+                    </div>
+                </div>
+
+                <!-- Visual Trajectory Diagram -->
+                <div class="bg-obsidian rounded-2xl p-5 border border-white/5 relative overflow-hidden">
+                    <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-3">
+                        <span>FLUGZEUG-GEOMETRIE & ABSPRUNG-RISIKO</span>
+                        <span id="survival-badge" class="px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-400 font-bold">TÖDLICH</span>
+                    </div>
+                    <svg viewBox="0 0 600 140" class="w-full h-32">
+                        <!-- Wind streams -->
+                        <line x1="20" y1="30" x2="580" y2="30" stroke="rgba(255,255,255,0.06)" stroke-dasharray="12 12" class="animate-dash"/>
+                        <line x1="50" y1="110" x2="550" y2="110" stroke="rgba(255,255,255,0.06)" stroke-dasharray="8 16" class="animate-dash"/>
+                        
+                        <!-- Commercial Jet Silhouette -->
+                        <path d="M120 75 L340 75 L385 30 L405 30 L380 75 L410 75 L420 65 L425 75 L395 88 L140 88 C105 88 95 75 120 75 Z" fill="#2A2F42" stroke="#64748B" stroke-width="1.5"/>
+                        <!-- Wing & Engine -->
+                        <path d="M220 82 L290 105 L310 105 L260 82 Z" fill="#1E2230" stroke="#64748B" stroke-width="1.5"/>
+                        <rect x="235" y="92" width="28" height="12" rx="4" fill="#FF5E1A" opacity="0.85"/>
+                        <text x="235" y="118" fill="#FF5E1A" font-size="9" font-family="monospace">TRIEBWERK</text>
+
+                        <!-- Exit Door -->
+                        <rect x="175" y="76" width="8" height="10" rx="1" fill="#FFB800"/>
+
+                        <!-- Jumper Trajectory Path -->
+                        <path id="jumper-path" d="M179 82 Q 250 82, 390 42" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="5 4"/>
+                        <circle id="impact-point" cx="390" cy="42" r="6" fill="#EF4444"/>
+                        <text id="impact-label" x="405" y="45" fill="#EF4444" font-size="10" font-family="monospace" font-weight="bold">AUFPRALL AM LEITWERK</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: KEIN TRAINING & PANIK -->
+        <section id="faktor-mensch" class="reveal scroll-mt-28">
+            <div class="flex items-center gap-3 font-mono text-safety text-sm font-bold uppercase tracking-widest mb-3">
+                <span>02 // Faktor Mensch</span>
+                <div class="h-px bg-safety/30 flex-1"></div>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-6">
+                250 Menschen in Panik, ein schmaler Gang.
+            </h2>
+            <p class="text-gray-400 text-lg leading-relaxed max-w-3xl mb-10">
+                Selbst erfahrene Fallschirmspringer brauchen am Boden Ruhe, Platz und einen Buddy-Check, um ihr Gurtzeug korrekt anzulegen. Ein falsch sitzender Gurt bricht beim Öffnen des Schirms das Becken.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card A: Fallschirm -->
+                <div class="bg-charcoal border border-white/10 rounded-3xl p-7 relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Szenario: Fallschirm-Evakuierung</h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-red-400 font-bold">✕</span>
+                            <span><strong>10–15 Minuten</strong> zum Anlegen und Prüfen der Gurte (in Turbulenzen unmöglich).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-red-400 font-bold">✕</span>
+                            <span><strong>Kein Schutz</strong> für Babys, Kleinkinder, Senioren oder Menschen mit Mobilitätseinschränkung.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-red-400 font-bold">✕</span>
+                            <span><strong>Stau an den Türen:</strong> Wenn ein Flugzeug abstürzt, bleiben oft nur 60–90 Sekunden.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-red-400 font-bold">✕</span>
+                            <span><strong>Landung im Nichts:</strong> Selbst nach erfolgreichem Absprung drohen Ertrinken im Ozean, Hochspannungsleitungen oder Erfrieren im Gebirge.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card B: Schwimmweste -->
+                <div class="bg-charcoal border border-safety/30 rounded-3xl p-7 relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-2xl bg-safety/15 border border-safety/30 flex items-center justify-center text-safety mb-5">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Szenario: Notwasserung & Weste</h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-safety font-bold">✓</span>
+                            <span><strong>10 Sekunden:</strong> Über den Kopf ziehen, Gurt einklicken, fertig – ohne Vorkenntnisse.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-safety font-bold">✓</span>
+                            <span><strong>Für alle geeignet:</strong> Spezielle Westen für Kleinkinder sind sofort griffbereit an Bord.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-safety font-bold">✓</span>
+                            <span><strong>90-Sekunden-Regel:</strong> Jedes Passagierflugzeug muss über Notrutschen (die gleichzeitig als Rettungsflöße dienen) in 90 Sek. evakuierbar sein.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-safety font-bold">✓</span>
+                            <span><strong>Sichtbarkeit:</strong> Signalfarbe, Pfeife und wasseraktivierte Notleuchte helfen Rettungskräften.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: GEWICHT, PLATZ & TREIBSTOFF -->
+        <section id="gewicht" class="reveal scroll-mt-28">
+            <div class="flex items-center gap-3 font-mono text-safety text-sm font-bold uppercase tracking-widest mb-3">
+                <span>03 // Ingenieurskunst & Ökonomie</span>
+                <div class="h-px bg-safety/30 flex-1"></div>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-6">
+                Jedes Kilogramm fliegt mit.
+            </h2>
+            <p class="text-gray-400 text-lg leading-relaxed max-w-3xl mb-10">
+                In der Luftfahrt zählt jedes Gramm. Ein kompletter Rettungsfallschirm wiegt rund 12 bis 15 Kilogramm und ist so groß wie ein voller Wanderrucksack. Wo sollte der hin – und was würde das kosten?
+            </p>
+
+            <!-- Interactive Weight & Fuel Calculator -->
+            <div class="bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase text-safety">Interaktiver Rechner</span>
+                        <h3 class="text-xl font-bold">Was kosten Fallschirme an Bord?</h3>
+                    </div>
+                    <div class="font-mono text-sm bg-obsidian px-4 py-2 rounded-xl border border-white/10">
+                        Passagiere: <span id="pax-count" class="text-safety font-bold text-lg">300</span>
+                    </div>
+                </div>
+
+                <input id="pax-slider" type="range" min="100" max="550" step="10" value="300" class="w-full mb-8">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Parachute Fleet Impact -->
+                    <div class="bg-obsidian rounded-2xl p-6 border border-white/5">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-bold text-gray-200">Mit Fallschirmen (à 14 kg)</span>
+                            <span class="text-xs font-mono px-2 py-1 rounded bg-red-500/20 text-red-400">Extrem</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="text-xs text-gray-400 font-mono">ZUSATZGEWICHT PRO FLUG</div>
+                                <div id="para-weight" class="text-3xl font-black text-white font-mono">4.200 kg</div>
+                                <div class="text-xs text-gray-500">Entspricht ca. 3 Mittelklasse-Autos</div>
+                            </div>
+                            <div class="h-px bg-white/10"></div>
+                            <div>
+                                <div class="text-xs text-gray-400 font-mono">MEHRVERBRAUCH KEROSIN / JAHR*</div>
+                                <div id="para-fuel" class="text-2xl font-bold text-vestorange font-mono">+410.000 Liter</div>
+                                <div class="text-xs text-gray-500">Plus ca. 1,5 Mio. € Anschaffungs- & Wartungskosten (alle 180 Tage neu packen!)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Life Vest Fleet Impact -->
+                    <div class="bg-obsidian rounded-2xl p-6 border border-safety/30">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-bold text-white">Mit Schwimmwesten (à 0,5 kg)</span>
+                            <span class="text-xs font-mono px-2 py-1 rounded bg-safety/20 text-safety">Effizient</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="text-xs text-gray-400 font-mono">GESAMTGEWICHT PRO FLUG</div>
+                                <div id="vest-weight" class="text-3xl font-black text-safety font-mono">150 kg</div>
+                                <div class="text-xs text-gray-500">96 % weniger Gewicht & kaum Platzbedarf</div>
+                            </div>
+                            <div class="h-px bg-white/10"></div>
+                            <div>
+                                <div class="text-xs text-gray-400 font-mono">GEWICHTSERSPARNIS</div>
+                                <div id="weight-saved" class="text-2xl font-bold text-emerald-400 font-mono">4.050 kg gespart</div>
+                                <div class="text-xs text-gray-500">Spart rund 1.000 Tonnen CO₂ pro Flugzeug und Jahr</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-[11px] text-gray-500 font-mono mt-4">*Modellrechnung für ein Langstreckenflugzeug im regulären Linienbetrieb (~3.500 Flugstunden/Jahr).</p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: STATISTIK & FLUGPHASEN -->
+        <section id="statistik" class="reveal scroll-mt-28">
+            <div class="flex items-center gap-3 font-mono text-safety text-sm font-bold uppercase tracking-widest mb-3">
+                <span>04 // Realität & Statistik</span>
+                <div class="h-px bg-safety/30 flex-1"></div>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-6">
+                Wenn etwas passiert, bist du viel zu tief.
+            </h2>
+            <p class="text-gray-400 text-lg leading-relaxed max-w-3xl mb-10">
+                Ein Fallschirm braucht eine Mindesthöhe, um sich überhaupt vollständig zu öffnen und den Sturz abzubremsen. Doch genau dort, wo Fallschirme funktionieren würden, passieren fast keine Unfälle.
+            </p>
+
+            <!-- Flight Phase Timeline Visualization -->
+            <div class="bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <!-- Phase 1: Takeoff -->
+                    <button onclick="selectPhase('takeoff')" id="btn-takeoff" class="phase-btn text-left p-5 rounded-2xl bg-obsidian border-2 border-safety transition">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-mono uppercase text-safety">Phase 1 • 0–3 Min.</span>
+                            <span class="text-xs font-mono font-bold bg-safety/20 text-safety px-2 py-0.5 rounded">~14 % der Unfälle</span>
+                        </div>
+                        <div class="font-bold text-lg text-white">Start & Steigflug</div>
+                        <div class="text-xs text-gray-400 mt-1">Höhe: 0 – 300 Meter</div>
+                    </button>
+
+                    <!-- Phase 2: Cruise -->
+                    <button onclick="selectPhase('cruise')" id="btn-cruise" class="phase-btn text-left p-5 rounded-2xl bg-obsidian border border-white/10 hover:border-white/30 transition">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-mono uppercase text-gray-400">Phase 2 • Hauptteil</span>
+                            <span class="text-xs font-mono font-bold bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded">~11 % der Unfälle</span>
+                        </div>
+                        <div class="font-bold text-lg text-white">Reiseflug</div>
+                        <div class="text-xs text-gray-400 mt-1">Höhe: 10.000 – 12.000 Meter</div>
+                    </button>
+
+                    <!-- Phase 3: Landing -->
+                    <button onclick="selectPhase('landing')" id="btn-landing" class="phase-btn text-left p-5 rounded-2xl bg-obsidian border border-white/10 hover:border-white/30 transition">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-mono uppercase text-vestorange">Phase 3 • Letzte 8 Min.</span>
+                            <span class="text-xs font-mono font-bold bg-vestorange/20 text-vestorange px-2 py-0.5 rounded">~49 % der Unfälle</span>
+                        </div>
+                        <div class="font-bold text-lg text-white">Endanflug & Landung</div>
+                        <div class="text-xs text-gray-400 mt-1">Höhe: 0 – 600 Meter</div>
+                    </button>
+                </div>
+
+                <!-- Phase Detail Box -->
+                <div id="phase-detail" class="bg-obsidian rounded-2xl p-6 border border-white/5 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div>
+                        <h4 id="phase-title" class="text-xl font-bold text-safety mb-2">Start & Steigflug: Zu tief für jeden Schirm</h4>
+                        <p id="phase-text" class="text-sm text-gray-300 leading-relaxed max-w-2xl">
+                            In den ersten Minuten nach dem Abheben befindet sich das Flugzeug nur wenige Dutzend bis Hundert Meter über dem Boden. Ein Fallschirm hätte nicht einmal genug Zeit, sich aus dem Rucksack zu entfalten. Da viele große Flughäfen direkt am Meer, an Flüssen oder Seen liegen (z. B. New York, Amsterdam, Tokio), ist eine Notwasserung hier ein realistisches Szenario – genau wie beim „Wunder vom Hudson“ 2009, bei dem alle 155 Menschen überlebten.
+                        </p>
+                    </div>
+                    <div class="shrink-0 bg-charcoal px-5 py-4 rounded-xl border border-white/10 text-center w-full md:w-48">
+                        <div class="text-xs font-mono text-gray-400 uppercase">Fallschirm-Nutzen</div>
+                        <div id="phase-verdict" class="text-2xl font-black text-red-400 font-mono mt-1">0 %</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: FUN FACT (D.B. COOPER) -->
+        <section class="reveal">
+            <div class="bg-gradient-to-br from-slatepanel to-charcoal border border-white/10 rounded-3xl p-7 sm:p-10 relative overflow-hidden">
+                <div class="absolute -right-8 -bottom-8 text-[140px] font-black text-white/[0.03] select-none pointer-events-none font-mono">
+                    1971
+                </div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-safety/15 text-safety text-xs font-mono font-bold uppercase mb-4">
+                    <span>Historischer Fun Fact</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold mb-4">
+                    Der einzige Mensch, der es je getan hat: D.B. Cooper
+                </h3>
+                <p class="text-gray-300 text-sm sm:text-base leading-relaxed max-w-3xl mb-4">
+                    Am 24. November 1971 entführte ein Mann unter dem Pseudonym <strong>Dan Cooper</strong> eine Boeing 727 in den USA, erpresste 200.000 Dollar Lösegeld und vier Fallschirme – und sprang über den Wäldern von Washington tatsächlich aus der hinteren Hecktreppe ab.
+                </p>
+                <p class="text-gray-400 text-sm leading-relaxed max-w-3xl">
+                    <strong>Warum das heute unmöglich ist:</strong> Die Boeing 727 flog damals extrem niedrig (ca. 3.000 m) und langsam (~300 km/h) mit ausgefahrenem Fahrwerk. Als direkte Reaktion erfand die Luftfahrtbehörde das sogenannte <strong>„Cooper Vane“</strong> – eine mechanische Verriegelung, die durch den Fahrtwind verhindert, dass Hecktreppen während des Fluges jemals wieder geöffnet werden können.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 6: INTERAKTIVES QUIZ / SELBSTTEST -->
+        <section id="quiz" class="reveal scroll-mt-28">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="font-mono text-safety text-xs font-bold uppercase tracking-widest">05 // Der Realitäts-Check</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mt-2 mb-4">
+                    Wie gut kennst du die Luftfahrt-Physik?
+                </h2>
+                <p class="text-gray-400 text-base">
+                    3 kurze Fragen – finde heraus, ob du im Ernstfall die richtigen Entscheidungen treffen würdest.
+                </p>
+            </div>
+
+            <div class="max-w-2xl mx-auto bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div id="quiz-container">
+                    <div class="flex justify-between items-center text-xs font-mono text-gray-400 mb-6">
+                        <span id="quiz-progress-text">Frage 1 von 3</span>
+                        <span id="quiz-score-text" class="text-safety">Punkte: 0</span>
+                    </div>
+
+                    <h3 id="quiz-question" class="text-xl font-bold text-white mb-6 leading-snug">
+                        Warum lässt sich eine Flugzeugtür auf 10.000 Metern Höhe im Flug nicht öffnen?
+                    </h3>
+
+                    <div id="quiz-options" class="space-y-3">
+                        <!-- Options injected via JS -->
+                    </div>
+
+                    <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-2xl text-sm leading-relaxed"></div>
+
+                    <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden mt-6 w-full py-3.5 rounded-xl bg-safety hover:bg-amber-400 text-obsidian font-bold text-sm transition">
+                        Nächste Frage →
+                    </button>
+                </div>
+
+                <!-- Quiz Result Screen -->
+                <div id="quiz-result" class="hidden text-center py-6">
+                    <div class="w-16 h-16 rounded-2xl bg-safety/20 text-safety flex items-center justify-center mx-auto mb-4 text-3xl font-black font-mono" id="final-score-badge">
+                        3/3
+                    </div>
+                    <h3 id="result-title" class="text-2xl font-extrabold mb-2">Luftfahrt-Experte!</h3>
+                    <p id="result-desc" class="text-gray-400 text-sm max-w-md mx-auto mb-6">
+                        Du weißt jetzt genau, warum die Schwimmweste unter deinem Sitz der wahre Lebensretter ist.
+                    </p>
+                    <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">
+                        Quiz neu starten
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-charcoal/50 py-12 px-6">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-mono">
+            <div class="flex items-center gap-2 text-gray-300 font-bold">
+                <span class="w-2 h-2 rounded-full bg-safety"></span>
+                <span>FAZIT: SCHWIMMWESTE > FALLSCHIRM</span>
+            </div>
+            <div>
+                Fliegen bleibt das sicherste Verkehrsmittel der Welt.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE LOGIC -->
+    <script>
+        // 1. Scroll Progress & Reveal Animations
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + '%';
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 2. Altitude & Speed Interactive Simulator
+        const altSlider = document.getElementById('altitude-slider');
+        const altReadout = document.getElementById('alt-readout');
+        const speedVal = document.getElementById('speed-val');
+        const speedDesc = document.getElementById('speed-desc');
+        const tempVal = document.getElementById('temp-val');
+        const tempDesc = document.getElementById('temp-desc');
+        const o2Val = document.getElementById('o2-val');
+        const o2Desc = document.getElementById('o2-desc');
+        const survivalBadge = document.getElementById('survival-badge');
+        const jumperPath = document.getElementById('jumper-path');
+        const impactPoint = document.getElementById('impact-point');
+        const impactLabel = document.getElementById('impact-label');
+
+        function updateAltitudeUI(alt) {
+            altReadout.textContent = Number(alt).toLocaleString('de-DE') + ' m';
+
+            // Calculate realistic physics approximations
+            // Speed scales from ~280 km/h at 1000m to ~920 km/h at 12000m
+            const speed = Math.round(240 + ((alt - 1000) / 11000) * 680);
+            // Temperature drops ~6.5°C per 1000m from +15°C at sea level
+            const temp = Math.round(15 - (alt / 1000) * 6.3);
+
+            speedVal.textContent = speed + ' km/h';
+            tempVal.textContent = (temp > 0 ? '+' : '') + temp + ' °C';
+
+            if (alt <= 4500) {
+                speedDesc.textContent = alt <= 2500 ? 'Machbar bei langsamer Maschine' : 'Grenzbereich für Sport-Sprünge';
+                speedDesc.className = 'text-xs text-iceblue mt-1';
+
+                tempDesc.textContent = 'Kühl, aber mit Kleidung überlebbar';
+                tempDesc.className = 'text-xs text-iceblue mt-1';
+
+                o2Val.textContent = 'Ausreichend';
+                o2Desc.textContent = 'Atmung ohne Maske möglich';
+
+                survivalBadge.textContent = 'BEDINGT MÖGLICH (NUR BEI <250 KM/H)';
+                survivalBadge.className = 'px-2.5 py-0.5 rounded-full bg-iceblue/20 text-iceblue font-bold';
+
+                // Trajectory clears tail
+                jumperPath.setAttribute('d', 'M179 82 Q 210 115, 290 132');
+                jumperPath.setAttribute('stroke', '#38BDF8');
+                impactPoint.setAttribute('cx', '290');
+                impactPoint.setAttribute('cy', '132');
+                impactPoint.setAttribute('fill', '#38BDF8');
+                impactLabel.setAttribute('x', '305');
+                impactLabel.setAttribute('y', '134');
+                impactLabel.setAttribute('fill', '#38BDF8');
+                impactLabel.textContent = 'FREIER FALL (WENN LANGSAM GENUG)';
+            } else {
+                speedDesc.textContent = 'Kollision mit Leitwerk / Triebwerk';
+                speedDesc.className = 'text-xs text-red-400 mt-1';
+
+                tempDesc.textContent = 'Sofortige Erfrierungen';
+                tempDesc.className = 'text-xs text-iceblue mt-1';
+
+                const tus = alt >= 10500 ? '~15 Sek.' : alt >= 8000 ? '~45 Sek.' : '~2 Min.';
+                o2Val.textContent = tus;
+                o2Desc.textContent = 'Bewusstlosigkeit durch Hypoxie';
+
+                survivalBadge.textContent = 'TÖDLICH';
+                survivalBadge.className = 'px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-400 font-bold';
+
+                // Trajectory hits tail
+                jumperPath.setAttribute('d', 'M179 82 Q 250 82, 390 42');
+                jumperPath.setAttribute('stroke', '#EF4444');
+                impactPoint.setAttribute('cx', '390');
+                impactPoint.setAttribute('cy', '42');
+                impactPoint.setAttribute('fill', '#EF4444');
+                impactLabel.setAttribute('x', '405');
+                impactLabel.setAttribute('y', '45');
+                impactLabel.setAttribute('fill', '#EF4444');
+                impactLabel.textContent = 'AUFPRALL AM LEITWERK';
+            }
+        }
+
+        altSlider.addEventListener('input', (e) => updateAltitudeUI(e.target.value));
+
+        function setAltitudePreset(val) {
+            altSlider.value = val;
+            updateAltitudeUI(val);
+        }
+
+        // 3. Weight & Fuel Calculator
+        const paxSlider = document.getElementById('pax-slider');
+        const paxCount = document.getElementById('pax-count');
+        const paraWeight = document.getElementById('para-weight');
+        const paraFuel = document.getElementById('para-fuel');
+        const vestWeight = document.getElementById('vest-weight');
+        const weightSaved = document.getElementById('weight-saved');
+
+        paxSlider.addEventListener('input', (e) => {
+            const pax = Number(e.target.value);
+            const totalParaKg = pax * 14;
+            const totalVestKg = Math.round(pax * 0.5);
+            const savedKg = totalParaKg - totalVestKg;
+            // ~98 liters of extra fuel per kg per year on long-haul aircraft
+            const extraFuelLiters = Math.round(totalParaKg * 97.6);
+
+            paxCount.textContent = pax;
+            paraWeight.textContent = totalParaKg.toLocaleString('de-DE') + ' kg';
+            paraFuel.textContent = '+' + extraFuelLiters.toLocaleString('de-DE') + ' Liter';
+            vestWeight.textContent = totalVestKg.toLocaleString('de-DE') + ' kg';
+            weightSaved.textContent = savedKg.toLocaleString('de-DE') + ' kg gespart';
+        });
+
+        // 4. Flight Phase Selector
+        const phaseData = {
+            takeoff: {
+                title: 'Start & Steigflug: Zu tief für jeden Schirm',
+                text: 'In den ersten Minuten nach dem Abheben befindet sich das Flugzeug nur wenige Dutzend bis Hundert Meter über dem Boden. Ein Fallschirm hätte nicht einmal genug Zeit, sich aus dem Rucksack zu entfalten. Da viele große Flughäfen direkt am Meer, an Flüssen oder Seen liegen (z. B. New York, Amsterdam, Tokio), ist eine Notwasserung hier ein realistisches Szenario – genau wie beim „Wunder vom Hudson“ 2009, bei dem alle 155 Menschen überlebten.',
+                verdict: '0 %',
+                color: 'text-red-400'
+            },
+            cruise: {
+                title: 'Reiseflug: Sicherste Phase, aber unmögliche Bedingungen',
+                text: 'Obwohl der Reiseflug den Großteil der Flugzeit ausmacht, passieren hier die wenigsten Unfälle. Und selbst wenn ein Notfall eintritt: Bei 900 km/h und -50 °C würde niemand den Absprung überleben. Stattdessen gleitet ein modernes Verkehrsflugzeug selbst bei komplettem Triebwerksausfall noch über 150 Kilometer weit bis zum nächsten Flughafen – oder landet kontrolliert auf dem Wasser.',
+                verdict: '0 %',
+                color: 'text-red-400'
+            },
+            landing: {
+                title: 'Endanflug & Landung: Fast die Hälfte aller Vorfälle',
+                text: 'Rund 49 % aller Flugunfälle geschehen beim Endanflug oder Aufsetzen auf der Landebahn. Hier ist das Flugzeug bereits auf unter 500 Meter gesunken und bereitet sich auf den Bodenkontakt vor. Ein Absprung ist völlig ausgeschlossen – entscheidend sind hier feuerfeste Sitze, Anschnallgurte, Notrutschen und Schwimmwesten, falls die Bahn überrollt wird und ins Wasser führt.',
+                verdict: '0 %',
+                color: 'text-red-400'
+            }
+        };
+
+        function selectPhase(phaseKey) {
+            document.querySelectorAll('.phase-btn').forEach(btn => {
+                btn.classList.remove('border-2', 'border-safety');
+                btn.classList.add('border', 'border-white/10');
+            });
+            const activeBtn = document.getElementById('btn-' + phaseKey);
+            activeBtn.classList.remove('border', 'border-white/10');
+            activeBtn.classList.add('border-2', 'border-safety');
+
+            const data = phaseData[phaseKey];
+            document.getElementById('phase-title').textContent = data.title;
+            document.getElementById('phase-text').textContent = data.text;
+            const verdictEl = document.getElementById('phase-verdict');
+            verdictEl.textContent = data.verdict;
+            verdictEl.className = 'text-2xl font-black font-mono mt-1 ' + data.color;
+        }
+
+        // 5. Interactive Quiz Logic
+        const quizQuestions = [
+            {
+                q: "Warum lässt sich eine Flugzeugtür auf 10.000 Metern Höhe im Flug nicht öffnen?",
+                options: [
+                    "Sie wird von der Crew elektronisch verriegelt.",
+                    "Der Kabineninnendruck presst die Tür mit mehreren Tonnen Kraft in den Rahmen.",
+                    "Der Fahrtwind drückt sie von außen zu."
+                ],
+                correct: 1,
+                explanation: "Richtig! Flugzeugtüren sind sogenannte „Plug Doors“ – sie sind größer als die Öffnung und werden durch den hohen Kabinendruck wie ein Stöpsel bombenfest in den Rumpf gedrückt."
+            },
+            {
+                q: "Wann sollte man seine Schwimmweste im Flugzeug aufblasen?",
+                options: [
+                    "Sofort am Sitzplatz, sobald die Crew es ansagt.",
+                    "Erst direkt beim Verlassen des Flugzeugs in der Tür.",
+                    "Automatisch, sobald die Sauerstoffmasken herunterfallen."
+                ],
+                correct: 1,
+                explanation: "Exakt! Wer die Weste schon in der Kabine aufbläst, bleibt im schmalen Gang stecken oder wird bei eindringendem Wasser unter die Kabinendecke gedrückt und kann nicht mehr abtauchen."
+            },
+            {
+                q: "Wie viel Zeit hat die Crew gesetzlich maximal, um ein vollbesetztes Flugzeug zu evakuieren?",
+                options: [
+                    "90 Sekunden – selbst wenn die Hälfte der Ausgänge blockiert ist.",
+                    "5 Minuten bei ruhiger See.",
+                    "3 Minuten mit Handgepäck."
+                ],
+                correct: 0,
+                explanation: "Genau! Jedes Verkehrsflugzeug muss vor seiner Zulassung beweisen, dass alle Passagiere in maximal 90 Sekunden über die Hälfte der Notausgänge evakuiert werden können."
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+        let answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const qObj = quizQuestions[currentQ];
+            document.getElementById('quiz-progress-text').textContent = `Frage ${currentQ + 1} von ${quizQuestions.length}`;
+            document.getElementById('quiz-score-text').textContent = `Punkte: ${score}`;
+            document.getElementById('quiz-question').textContent = qObj.q;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-2xl bg-obsidian border border-white/10 hover:border-safety/60 text-sm text-gray-200 transition flex items-center gap-3';
+                btn.innerHTML = `<span class="w-6 h-6 rounded-full bg-white/5 font-mono text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span><span>${opt}</span>`;
+                btn.onclick = () => selectAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(idx, clickedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const qObj = quizQuestions[currentQ];
+            const buttons = document.getElementById('quiz-options').children;
+            const feedback = document.getElementById('quiz-feedback');
+
+            if (idx === qObj.correct) {
+                score++;
+                clickedBtn.classList.remove('border-white/10');
+                clickedBtn.classList.add('border-emerald-500', 'bg-emerald-500/10');
+                feedback.className = 'mt-6 p-4 rounded-2xl text-sm leading-relaxed bg-emerald-500/10 border border-emerald-500/30 text-emerald-200';
+            } else {
+                clickedBtn.classList.remove('border-white/10');
+                clickedBtn.classList.add('border-red-500', 'bg-red-500/10');
+                buttons[qObj.correct].classList.add('border-emerald-500', 'bg-emerald-500/10');
+                feedback.className = 'mt-6 p-4 rounded-2xl text-sm leading-relaxed bg-red-500/10 border border-red-500/30 text-red-200';
+            }
+
+            document.getElementById('quiz-score-text').textContent = `Punkte: ${score}`;
+            feedback.textContent = qObj.explanation;
+            feedback.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = currentQ < quizQuestions.length - 1 ? 'Nächste Frage →' : 'Ergebnis anzeigen';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < quizQuestions.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('quiz-result').classList.remove('hidden');
+                document.getElementById('final-score-badge').textContent = `${score}/${quizQuestions.length}`;
+
+                const title = document.getElementById('result-title');
+                const desc = document.getElementById('result-desc');
+                if (score === 3) {
+                    title.textContent = '100 % Luftfahrt-Profi!';
+                    desc.textContent = 'Du kennst die Physik und Sicherheitsregeln an Bord in- und auswendig.';
+                } else if (score === 2) {
+                    title.textContent = 'Starkes Sicherheitswissen!';
+                    desc.textContent = 'Fast alles richtig – bei der nächsten Sicherheitsunterweisung macht dir niemand etwas vor.';
+                } else {
+                    title.textContent = 'Wieder etwas dazugelernt!';
+                    desc.textContent = 'Jetzt weißt du, warum die unscheinbare Weste unter dem Sitz jedem Fallschirm überlegen ist.';
+                }
+            }
+        }
+
+        function restartQuiz() {
+            currentQ = 0;
+            score = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // Initialize interactive components on load
+        updateAltitudeUI(11000);
+        renderQuestion();
+    </script>
+</body>
+</html>
